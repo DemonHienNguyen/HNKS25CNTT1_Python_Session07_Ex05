@@ -63,6 +63,7 @@ while True:
         case 3:
             input_serial = input("Vui lòng nhập 2 số cuối của serial: ").strip()
             seperate = raw_batch.split(";")
+            has_in_is = False
             print()
             print("=== THÔNG TIN SẢN PHẨM VỪA TÌM ===")
             print(f"{"MÃ SP":<10} | {"XUẤT SỨ":<10} | {"NĂM XS":<10} | {"SERIAL":<10} | {"TRẠNG THÁI":<10}")
@@ -70,9 +71,12 @@ while True:
             for vali in seperate:
                 seperate_con = vali.strip().split("-")
                 if(input_serial == seperate_con[3].strip()[-2:]):
+                    has_in_is = True
                     print(
                     f"{seperate_con[0].strip():<10} | {seperate_con[1].strip():<10} | {"20" + seperate_con[2].strip():<10} | {seperate_con[3].strip():<10} | {"Reject" if (not seperate_con[3].strip().isdigit()) else "Pass":<10}"
                 )
+            if(not has_in_is):
+                print("Không có sản phẩm cần tìm bên trong")
             print("="*60)
             print()
         case 4: 
